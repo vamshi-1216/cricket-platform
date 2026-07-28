@@ -6,6 +6,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
+import OAuth2Redirect from './pages/OAuth2Redirect';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
 
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/oauth2/redirect" element={<OAuth2Redirect />} />
         {/* Redirect unknown routes */}
         <Route path="*" element={<Home />} />
       </Routes>
