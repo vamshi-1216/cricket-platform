@@ -309,7 +309,7 @@ export default function LoginForm() {
 
       {/* GOOGLE OAUTH */}
       <a
-        href="http://localhost:8081/oauth2/authorization/google"
+        href={`${import.meta.env.VITE_API_URL}/oauth2/authorization/google`}
         className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-purple-500/20 bg-white/5 py-3 text-sm text-gray-300 backdrop-blur-xl transition hover:border-cyan-400 hover:text-white"
       >
         <FcGoogle size={20} />
