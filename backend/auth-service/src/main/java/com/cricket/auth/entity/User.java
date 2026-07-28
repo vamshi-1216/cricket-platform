@@ -11,7 +11,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(unique = true)
     private String email;
 
     @Column(nullable = true)
@@ -22,6 +22,9 @@ public class User {
 
     @Column(nullable = false)
     private String fullName;
+    
+    @Column(unique = true)
+    private String phone;
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
@@ -44,4 +47,6 @@ public class User {
     public LocalDateTime getCreatedAt() { return createdAt; }
     public String getProvider() { return provider; }
     public void setProvider(String provider) { this.provider = provider; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
 }

@@ -18,6 +18,9 @@ import com.cricket.auth.service.EmailService;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import com.cricket.auth.service.MSG91Service;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -27,15 +30,17 @@ public class AuthController {
     private final JwtService jwtService;
     private final PasswordResetTokenRepository tokenRepository;
     private final EmailService emailService;
-
+    private final MSG91Service msg91Service;
+    
     public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder,
             JwtService jwtService, PasswordResetTokenRepository tokenRepository,
-            EmailService emailService) {
+            EmailService emailService,MSG91Service msg91Service) {
     			this.userRepository = userRepository;
     			this.passwordEncoder = passwordEncoder;
     			this.jwtService = jwtService;
     			this.tokenRepository = tokenRepository;
     			this.emailService = emailService;
+    			this.msg91Service = msg91Service;
 }
 
     @PostMapping("/register")
@@ -122,5 +127,31 @@ public class AuthController {
         tokenRepository.save(resetToken);
 
         return ResponseEntity.ok("Password reset successful. You can now log in.");
+    }
+    
+    
+    @PostMapping("/verify-phone")
+    public ResponseEntity<?> verifyPhone(@RequestBody Map<String, String> request) {
+        String accessToken = request.get("accessToken");
+
+        Map<String, Object> msg91Response = msg91Service.verifyAccessToken(accessToken);
+
+        
+
+        if (msg91Response == null || !"success".equals(msg91Response.get("type"))) {
+            return ResponseEntity.badRequest().body("Phone verification failed");
+        }
+
+        String phone = (String) msg91Response.get("message");
+
+        User user = userRepository.findByPhone(phone).orElseGet(() -> {
+            User newUser = new User(null, null, "Hunter " + phone);
+            newUser.setPhone(phone);
+            newUser.setProvider("PHONE");
+            return userRepository.save(newUser);
+        });
+
+        String token = jwtService.generateToken(user.getEmail() != null ? user.getEmail() : user.getPhone());
+        return ResponseEntity.ok(new AuthResponse(token, user.getEmail(), user.getFullName()));
     }
 }

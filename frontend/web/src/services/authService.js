@@ -20,3 +20,7 @@ export const forgotPassword = (email) => {
 export const resetPassword = (token, newPassword) => {
   return axios.post(`${API_URL}/reset-password`, { token, newPassword });
 };
+
+export const verifyPhoneToken = (accessToken) => {
+  return axios.post(`${API_URL}/verify-phone`, { accessToken });
+};

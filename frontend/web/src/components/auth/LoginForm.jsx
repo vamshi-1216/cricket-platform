@@ -19,6 +19,8 @@ import {
 
 import GlowButton from "./GlowButton";
 
+import PhoneOtpLogin from "./PhoneOtpLogin";
+
 export default function LoginForm() {
   const navigate = useNavigate();
 
@@ -315,6 +317,11 @@ export default function LoginForm() {
         <FcGoogle size={20} />
         Continue with Google
       </a>
+
+        {/* PHONE OTP LOGIN */}
+      <div className="mt-4">
+        <PhoneOtpLogin />
+        </div>
 
       {/* FOOTER */}
 
