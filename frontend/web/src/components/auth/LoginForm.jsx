@@ -9,6 +9,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { FcGoogle } from "react-icons/fc";
 
 import { login } from "../../services/authService";
 import {
@@ -252,7 +253,8 @@ export default function LoginForm() {
             </p>
           )}
         </div>
-                {/* OPTIONS */}
+
+        {/* OPTIONS */}
 
         <div className="flex items-center justify-between text-sm">
 
@@ -294,6 +296,25 @@ export default function LoginForm() {
         </GlowButton>
 
       </form>
+
+      {/* DIVIDER */}
+
+      <div className="mt-8 flex items-center gap-4">
+        <div className="h-px flex-1 bg-white/10" />
+        <span className="text-xs uppercase tracking-widest text-gray-500">
+          Or
+        </span>
+        <div className="h-px flex-1 bg-white/10" />
+      </div>
+
+      {/* GOOGLE OAUTH */}
+      <a
+        href="http://localhost:8081/oauth2/authorization/google"
+        className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-purple-500/20 bg-white/5 py-3 text-sm text-gray-300 backdrop-blur-xl transition hover:border-cyan-400 hover:text-white"
+      >
+        <FcGoogle size={20} />
+        Continue with Google
+      </a>
 
       {/* FOOTER */}
 

@@ -14,8 +14,11 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String password;
+    
+    @Column(nullable = false)
+    private String provider = "LOCAL"; // "LOCAL" or "GOOGLE"
 
     @Column(nullable = false)
     private String fullName;
@@ -39,4 +42,6 @@ public class User {
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
     public LocalDateTime getCreatedAt() { return createdAt; }
+    public String getProvider() { return provider; }
+    public void setProvider(String provider) { this.provider = provider; }
 }
